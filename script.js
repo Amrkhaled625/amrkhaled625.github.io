@@ -1,5 +1,5 @@
-﻿/**
- * Complex Vision â€” small, dependency-free interactions
+/**
+ * Complex Vision — small, dependency-free interactions
  * - Theme toggle (persisted)
  * - Mobile nav
  * - Header scroll state
@@ -123,12 +123,41 @@
     if (lightboxClose) lightboxClose.focus();
   }
 
+  // Keep the dialog's intrinsic size in sync with the loaded screenshot so the
+  // frame never reserves the wrong aspect ratio (and never triggers a jump).
+  if (lightboxImg) {
+    lightboxImg.addEventListener('load', () => {
+      if (lightboxImg.naturalWidth && lightboxImg.naturalHeight) {
+        lightboxImg.width = lightboxImg.naturalWidth;
+        lightboxImg.height = lightboxImg.naturalHeight;
+      }
+    });
+  }
+
+  // Minimal focus trap: the dialog is aria-modal, so Tab must not escape it.
+  function trapLightboxFocus(e) {
+    if (e.key !== 'Tab' || !lightbox || !lightbox.classList.contains('open')) return;
+    const focusables = lightbox.querySelectorAll(
+      'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+  document.addEventListener('keydown', trapLightboxFocus);
+
   function closeLightbox() {
     if (!lightbox || !lightboxImg) return;
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    lightboxImg.src = '';
     lightboxImg.alt = '';
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
