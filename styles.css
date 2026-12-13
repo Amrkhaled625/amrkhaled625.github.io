@@ -1,5 +1,5 @@
-﻿/* ===========================================
-   COMPLEX VISION â€” Design system
+/* ===========================================
+   COMPLEX VISION — Design system
    =========================================== */
 :root {
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -10,7 +10,7 @@
   --bg-soft: #151514;
   --ink: #f3f1ec;
   --ink-muted: #b8b4ac;
-  --ink-dim: #7e7b75;
+  --ink-dim: #8a877f;
   --line: #2a2a27;
   --line-strong: #3a3a36;
   --accent: #d6c9a8;
@@ -35,7 +35,7 @@ html[data-theme="light"] {
   --bg-soft: #efede8;
   --ink: #1a1917;
   --ink-muted: #5f5c56;
-  --ink-dim: #7a7771;
+  --ink-dim: #6b6862;
   --line: #dddad3;
   --line-strong: #c9c5bc;
   --accent: #6f634a;
@@ -865,7 +865,28 @@ html[data-theme="light"] .shot-button:hover img {
 }
 .contact-title { max-width: 700px; }
 .contact-copy .section-lead { margin-top: 24px; max-width: 520px; }
-.contact-actions { margin-top: 34px; }
+.contact-actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.contact-email {
+  margin-top: 20px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+.contact-email a {
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: color var(--transition), border-color var(--transition);
+}
+.contact-email a:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
 .contact-aside {
   justify-self: end;
   text-align: right;
