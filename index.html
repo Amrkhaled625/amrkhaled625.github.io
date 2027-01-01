@@ -1,135 +1,393 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5D2CA1">
-  <meta name="description" content="Complex Vision creates thoughtful interactive experiences and practical tools for creators. Explore our games and Unity tools.">
-  <title>Complex Vision — Build Beyond the Ordinary</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complex Vision builds tools and technology for better digital experiences. Discover 2D Map Creator and Editor — a Unity tool for creating and editing map-based experiences.">
+  <meta name="theme-color" content="#111110">
+  <link rel="canonical" href="https://amrkhaled625.github.io/">
   <link rel="icon" type="image/png" href="assets/images/logo-light.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-light.png">
+  <meta property="og:site_name" content="Complex Vision">
+  <meta property="og:title" content="Complex Vision — Simplifying complexity.">
+  <meta property="og:description" content="Building tools and technology for better digital experiences.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amrkhaled625.github.io/">
+  <meta property="og:image" content="https://amrkhaled625.github.io/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Complex Vision — Simplifying complexity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Complex Vision — Simplifying complexity.">
+  <meta name="twitter:description" content="Building tools and technology for better digital experiences.">
+  <meta name="twitter:image" content="https://amrkhaled625.github.io/assets/images/og-cover.png">
+  <title>Complex Vision — Building Tools and Technology for Better Digital Experiences</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Complex Vision",
+    "url": "https://amrkhaled625.github.io/",
+    "logo": "https://amrkhaled625.github.io/assets/images/logo-light.png",
+    "email": "complexvision2021@gmail.com",
+    "sameAs": [
+      "https://github.com/ComplexVision1",
+      "https://x.com/ComplexvisionCo",
+      "https://www.youtube.com/@complexvisionCo",
+      "https://discord.gg/3sRkhChd4",
+      "https://www.tiktok.com/@complex_vision_co",
+      "https://www.reddit.com/user/Complex-Vision-Co",
+      "https://assetstore.unity.com/publishers/59612"
+    ]
+  }
+  </script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cv-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Complex Vision home">
-      <img src="assets/images/logo-light.png" alt="Complex Vision logo">
-      <span><b>COMPLEX</b><i>VISION</i></span>
-    </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
-    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-      <a href="#products">Products</a><a href="#studio">Studio</a><a href="#approach">Our approach</a><a href="#careers">Join us</a>
-      <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Complex Vision home">
+        <img class="brand-mark brand-mark--dark" src="assets/images/logo-light.png" alt="Complex Vision logo" width="40" height="40">
+        <img class="brand-mark brand-mark--light" src="assets/images/logo-dark.png" alt="" width="40" height="40" aria-hidden="true">
+        <span class="brand-name">Complex Vision</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#product">Products</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#approach">Approach</a>
+        <a class="nav-link" href="#updates">Updates</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2.5 12H5M19 12h2.5M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"/></svg>
+          </span>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> INDEPENDENT CREATIVE STUDIO</p>
-        <h1>Ideas become<br><span class="gradient-text">new realities.</span></h1>
-        <p class="hero-lead">We build interactive experiences and useful digital tools that help people explore, create, and see the world differently.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#products">Explore our work <span>↘</span></a><a class="text-link" href="#studio">Discover Complex Vision <span>→</span></a></div>
-        <div class="hero-note"><span class="note-line" aria-hidden="true"></span><span>Curiosity in. Possibility out.</span></div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow hero-glow--a"></div>
+        <div class="hero-glow hero-glow--b"></div>
+        <div class="hero-grid"></div>
       </div>
-      <div class="hero-art" aria-label="Abstract geometric artwork representing Complex Vision">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="art-grid"></div>
-        <div class="cube cube-back"></div><div class="cube cube-front"><img src="assets/images/logo-light.png" alt="Complex Vision mark"></div>
-        <div class="art-label label-top">THINK / MAKE / EXPLORE</div><div class="art-label label-bottom">COMPLEX VISION® <span>— 01</span></div>
-        <div class="spark spark-one" aria-hidden="true">✳</div><div class="spark spark-two" aria-hidden="true">✧</div>
-      </div>
-      <div class="hero-scroll"><span aria-hidden="true"></span> SCROLL TO EXPLORE</div>
-    </section>
-
-    <section class="ticker" aria-label="Studio principles"><div>CREATE WITH PURPOSE <b aria-hidden="true">✳</b> EXPLORE WHAT'S POSSIBLE <b aria-hidden="true">✳</b> MAKE COMPLEXITY USEFUL <b aria-hidden="true">✳</b> CREATE WITH PURPOSE <b aria-hidden="true">✳</b> EXPLORE WHAT'S POSSIBLE <b aria-hidden="true">✳</b></div></section>
-
-    <section class="section-wrap products section-pad" id="products">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 / WHAT WE MAKE</p><h2>Tools for curious minds.<br><span class="muted">Experiences worth exploring.</span></h2></div>
-        <p class="section-intro">From interactive projects to creator-focused tools, our work is driven by a simple idea: technology should make ambitious things easier to build.</p>
-      </div>
-      <article class="product-card">
-        <div class="product-visual">
-          <div class="map-window">
-            <div class="map-toolbar"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><b>MAP WORKSPACE</b><small>● LIVE CANVAS</small></div>
-            <svg class="map-svg" viewBox="0 0 560 330" role="img" aria-label="Stylized abstract map editor preview">
-              <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#64748b" opacity=".4"/></pattern></defs>
-              <rect width="560" height="330" fill="url(#dots)"/>
-              <path d="M42 83 L112 43 168 62 204 112 184 163 133 183 102 237 54 211 28 149Z" class="land land-one"/>
-              <path d="M226 46 L290 29 341 62 326 112 365 145 331 202 274 184 245 132 208 104Z" class="land land-two"/>
-              <path d="M392 55 L471 42 518 89 499 145 535 193 478 238 424 207 398 151 365 116Z" class="land land-three"/>
-              <path d="M42 83 L112 43 168 62 204 112 184 163 133 183 102 237 54 211 28 149Z" class="map-outline"/>
-              <path d="M226 46 L290 29 341 62 326 112 365 145 331 202 274 184 245 132 208 104Z" class="map-outline"/>
-              <path d="M392 55 L471 42 518 89 499 145 535 193 478 238 424 207 398 151 365 116Z" class="map-outline"/>
-              <g class="map-points"><circle cx="112" cy="43" r="5"/><circle cx="204" cy="112" r="5"/><circle cx="290" cy="29" r="5"/><circle cx="365" cy="145" r="5"/><circle cx="471" cy="42" r="5"/><circle cx="478" cy="238" r="5"/></g>
-              <path d="M112 43 Q170 5 290 29 T471 42" class="route"/>
-              <rect x="350" y="258" width="164" height="42" rx="8" class="map-tag"/><text x="366" y="275" class="map-tag-title">FEATURE SELECTED</text><text x="366" y="289" class="map-tag-sub">GeoJSON • Polygon</text>
-            </svg>
-            <div class="map-status"><span aria-hidden="true">◈</span> GEOJSON WORKFLOW <span class="status-right">READY TO EXPLORE</span></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Complex Vision</span>
+          </p>
+          <h1 class="hero-title">
+            <span class="hero-title-line">Building Tools and</span>
+            <span class="hero-title-line">Technology for <span class="serif-italic">Better</span></span>
+            <span class="hero-title-line">Digital Experiences.</span>
+          </h1>
+          <p class="hero-lead">We focus on practical, thoughtful software that makes complex work feel simpler and more intuitive.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#product">
+              <span>Explore our product</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=complexvision2021@gmail.com" target="_blank" rel="noopener noreferrer">
+              <span>Email us</span>
+            </a>
           </div>
-          <div class="visual-caption">COMPLEX VISION / UNITY TOOLS</div>
+          <p class="hero-tagline">Simplifying complexity.</p>
         </div>
-        <div class="product-info">
-          <p class="eyebrow">FEATURED TOOL · UNITY</p>
-          <h3>2D Map Creator<br>&amp; Editor</h3>
-          <p>Create and work with map data inside Unity. The tool is designed around a practical GeoJSON workflow and interactive map-feature selection.</p>
-          <ul class="feature-list"><li><span aria-hidden="true">↗</span> Generate maps from GeoJSON</li><li><span aria-hidden="true">↗</span> Export edited maps to GeoJSON</li><li><span aria-hidden="true">↗</span> Hover and select map features</li></ul>
-          <a class="button button-outline" href="#contact">Ask about this tool <span>↗</span></a>
-          <p class="availability-note">Product information and availability can be updated here as the release evolves.</p>
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div class="frame-bar">
+              <span class="frame-dot"></span>
+              <span class="frame-dot"></span>
+              <span class="frame-dot"></span>
+              <span class="frame-label">2D Map Creator and Editor</span>
+            </div>
+            <div class="frame-media">
+              <img src="assets/images/screenshot-1-lg.jpg" srcset="assets/images/screenshot-1-sm.jpg 720w, assets/images/screenshot-1-lg.jpg 1440w" sizes="(max-width: 860px) 92vw, 600px" alt="Screenshot of 2D Map Creator and Editor showing the map editing interface inside Unity." width="1440" height="804" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <p class="hero-visual-note">A genuine look at the product in action.</p>
         </div>
-      </article>
-      <div class="coming-row"><span class="coming-icon" aria-hidden="true">＋</span><div><b>More projects are taking shape.</b><p>We’re always exploring new ideas and building what comes next.</p></div><span class="coming-tag">IN DEVELOPMENT</span></div>
-    </section>
-
-    <section class="studio section-pad" id="studio">
-      <div class="section-wrap studio-grid">
-        <div><p class="eyebrow">02 / WHO WE ARE</p><h2>Complexity is not<br>the enemy. <span class="gradient-text">Confusion is.</span></h2></div>
-        <div class="studio-copy"><p class="large-copy">Complex Vision is a creative technology studio focused on turning ideas into clear, engaging, and useful digital experiences.</p><p>We bring together design, technology, and a problem-solving mindset. Whether we're developing a game, building a Unity tool, or exploring a new concept, we care about the details that make an experience feel intuitive.</p><a class="text-link" href="#contact">Get to know us <span>→</span></a></div>
       </div>
-      <div class="principles section-wrap" id="approach">
-        <div class="principle"><span>01</span><h3>Explore</h3><p>Ask better questions. Look beyond the obvious. Find new ways forward.</p></div>
-        <div class="principle"><span>02</span><h3>Build</h3><p>Turn promising ideas into focused, practical experiences.</p></div>
-        <div class="principle"><span>03</span><h3>Refine</h3><p>Make every interaction clearer, more useful, and more considered.</p></div>
+      <a class="scroll-cue" href="#product" aria-label="Scroll to product section">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+    <!-- PRODUCT -->
+    <section class="section section-product" id="product" aria-labelledby="product-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Featured product</span></p>
+            <h2 class="section-title" id="product-heading">2D Map Creator <span class="serif-italic">and</span> Editor.</h2>
+          </div>
+          <p class="section-lead">A Unity tool for creating and editing map-based experiences — built to make map work in Unity clearer, faster, and more manageable.</p>
+        </div>
+
+        <div class="product-showcase">
+          <figure class="product-shot product-shot--primary reveal">
+            <button class="shot-button" data-lightbox="assets/images/screenshot-1-lg.jpg" data-caption="2D Map Creator and Editor — map editing interface inside Unity." aria-label="Open screenshot: 2D Map Creator and Editor interface">
+              <img src="assets/images/screenshot-1-lg.jpg" srcset="assets/images/screenshot-1-sm.jpg 720w, assets/images/screenshot-1-lg.jpg 1440w" sizes="(max-width: 860px) 92vw, (max-width: 1180px) 68vw, 840px" alt="2D Map Creator and Editor interface inside the Unity editor." loading="lazy" decoding="async" width="1440" height="804">
+              <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+            </button>
+            <figcaption class="shot-caption"><span class="shot-index">01</span><span>Editor overview</span></figcaption>
+          </figure>
+
+          <div class="product-details reveal">
+            <p class="product-kicker">Built for Unity creators</p>
+            <p class="product-description">2D Map Creator and Editor is designed to support creators working with map-based content in Unity. It brings the map creation and editing workflow into a focused tool, so you can spend less time wrestling with complexity and more time building the experience you have in mind.</p>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-marker" aria-hidden="true"></span>
+                <span class="feature-text">Create and edit map-based content inside Unity</span>
+              </li>
+              <li class="feature-item">
+                <span class="feature-marker" aria-hidden="true"></span>
+                <span class="feature-text">A focused workflow built around clarity and control</span>
+              </li>
+              <li class="feature-item">
+                <span class="feature-marker" aria-hidden="true"></span>
+                <span class="feature-text">Made for practical, real-world Unity projects</span>
+              </li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://assetstore.unity.com/packages/tools/utilities/2d-map-creator-and-editor-424240" target="_blank" rel="noopener noreferrer">
+                <span>View on Unity Asset Store</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+              <a class="text-link" href="https://youtu.be/oF6Ihue_3Gc" target="_blank" rel="noopener noreferrer">
+                <span>Watch the video</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-gallery">
+          <figure class="product-shot reveal">
+            <button class="shot-button" data-lightbox="assets/images/screenshot-2-lg.jpg" data-caption="2D Map Creator and Editor — a closer look at the editing workspace." aria-label="Open screenshot: editing workspace">
+              <img src="assets/images/screenshot-2-lg.jpg" srcset="assets/images/screenshot-2-sm.jpg 720w, assets/images/screenshot-2-lg.jpg 1440w" sizes="(max-width: 860px) 92vw, (max-width: 1180px) 31vw, 412px" alt="2D Map Creator and Editor workspace view inside Unity." loading="lazy" decoding="async" width="1440" height="616">
+              <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+            </button>
+            <figcaption class="shot-caption"><span class="shot-index">02</span><span>Editing workspace</span></figcaption>
+          </figure>
+          <figure class="product-shot reveal">
+            <button class="shot-button" data-lightbox="assets/images/screenshot-3-lg.jpg" data-caption="2D Map Creator and Editor — working with map content in Unity." aria-label="Open screenshot: working with map content">
+              <img src="assets/images/screenshot-3-lg.jpg" srcset="assets/images/screenshot-3-sm.jpg 719w, assets/images/screenshot-3-lg.jpg 1438w" sizes="(max-width: 860px) 92vw, (max-width: 1180px) 31vw, 412px" alt="2D Map Creator and Editor showing map content being edited in Unity." loading="lazy" decoding="async" width="1438" height="621">
+              <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+            </button>
+            <figcaption class="shot-caption"><span class="shot-index">03</span><span>Map workflow</span></figcaption>
+          </figure>
+          <figure class="product-shot reveal">
+            <button class="shot-button" data-lightbox="assets/images/screenshot-4-lg.jpg" data-caption="2D Map Creator and Editor — additional view of the tool in use." aria-label="Open screenshot: tool in use">
+              <img src="assets/images/screenshot-4-lg.jpg" srcset="assets/images/screenshot-4-sm.jpg 712w, assets/images/screenshot-4-lg.jpg 1425w" sizes="(max-width: 860px) 92vw, (max-width: 1180px) 31vw, 412px" alt="2D Map Creator and Editor shown in use inside Unity." loading="lazy" decoding="async" width="1425" height="571">
+              <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+            </button>
+            <figcaption class="shot-caption"><span class="shot-index">04</span><span>In-editor detail</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT -->
+    <section class="section section-about" id="about" aria-labelledby="about-heading">
+      <div class="container about-layout">
+        <div class="about-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>About</span></p>
+          <h2 class="section-title" id="about-heading">Thoughtful tools,<br><span class="serif-italic">built with care.</span></h2>
+        </div>
+        <div class="about-body">
+          <p class="about-lead">Complex Vision is a technology company focused on building tools and digital products that make complex work feel simpler.</p>
+          <p class="about-text">We care about clarity, usefulness, and quality — creating software that feels practical, thoughtful, and well made. Whether it's a creator tool or a digital experience, we aim to build things that genuinely help people do better work.</p>
+          <div class="about-signature" aria-hidden="true">
+            <span class="signature-word">Simplifying</span>
+            <span class="signature-word serif-italic">complexity.</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="careers section-wrap section-pad" id="careers">
-      <div class="careers-card"><div><p class="eyebrow">03 / OPEN POSSIBILITIES</p><h2>Good ideas grow<br><span class="gradient-text">with good people.</span></h2><p>Interested in collaborating, sharing expertise, or being part of a future project? We'd like to hear from you.</p><a class="button button-primary" href="#contact">Start a conversation <span>↗</span></a></div><div class="careers-mark" aria-hidden="true">CV<span>+</span></div></div>
+    <!-- APPROACH -->
+    <section class="section section-approach" id="approach" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Our approach</span></p>
+          <h2 class="section-title" id="approach-heading">A simple way of <span class="serif-italic">working.</span></h2>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card reveal">
+            <p class="approach-number">01</p>
+            <h3 class="approach-title">Clarity first</h3>
+            <p class="approach-text">We believe good tools should make complex work easier to understand.</p>
+          </article>
+          <article class="approach-card reveal">
+            <p class="approach-number">02</p>
+            <h3 class="approach-title">Built to be useful</h3>
+            <p class="approach-text">We focus on practical solutions that solve real problems.</p>
+          </article>
+          <article class="approach-card reveal">
+            <p class="approach-number">03</p>
+            <h3 class="approach-title">Care in the details</h3>
+            <p class="approach-text">We value thoughtful design, quality, and a better experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- UPDATES -->
+    <section class="section section-updates" id="updates" aria-labelledby="updates-heading">
+      <div class="container updates-layout">
+        <div class="updates-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Latest updates</span></p>
+          <h2 class="section-title" id="updates-heading">What’s <span class="serif-italic">happening.</span></h2>
+          <p class="section-lead">Follow along as we build and share our work.</p>
+        </div>
+        <div class="updates-list">
+          <article class="update-item reveal">
+            <p class="update-meta">Product</p>
+            <h3 class="update-title">2D Map Creator and Editor is available on the Unity Asset Store.</h3>
+            <p class="update-text">Explore the product page to learn more about the tool and its map creation and editing workflow inside Unity.</p>
+            <a class="text-link" href="https://assetstore.unity.com/packages/tools/utilities/2d-map-creator-and-editor-424240" target="_blank" rel="noopener noreferrer">
+              <span>View on the Asset Store</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </article>
+          <article class="update-item reveal">
+            <p class="update-meta">Video</p>
+            <h3 class="update-title">Watch the product in action.</h3>
+            <p class="update-text">See a video walkthrough of 2D Map Creator and Editor on YouTube.</p>
+            <a class="text-link" href="https://youtu.be/oF6Ihue_3Gc" target="_blank" rel="noopener noreferrer">
+              <span>Watch on YouTube</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </article>
+          <article class="update-item reveal">
+            <p class="update-meta">Community</p>
+            <h3 class="update-title">Join us on Discord.</h3>
+            <p class="update-text">Connect with Complex Vision, follow updates, and reach out directly through our official Discord.</p>
+            <a class="text-link" href="https://discord.gg/3sRkhChd4" target="_blank" rel="noopener noreferrer">
+              <span>Join the Discord</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="contact section-pad" id="contact">
-      <div class="section-wrap contact-grid">
-        <div><p class="eyebrow">04 / GET IN TOUCH</p><h2>Have an idea?<br><span class="muted">Let's talk.</span></h2><p class="contact-lead">Tell us what you're working on, what you're curious about, or how we might work together.</p></div>
-        <div class="contact-panel"><p class="panel-kicker">START HERE</p><h3>Make the first move.</h3><p>For product questions, partnerships, or general enquiries, use the contact details published on our official channels.</p><a class="button button-primary" href="mailto:hello@complexvision.example?subject=Hello%20Complex%20Vision">Email Complex Vision <span>↗</span></a><small>Replace this placeholder email before publishing.</small></div>
+    <!-- CONTACT / CTA -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Contact</span></p>
+          <h2 class="section-title contact-title" id="contact-heading">Let’s build something <span class="serif-italic">useful.</span></h2>
+          <p class="section-lead">For questions, feedback, or licensing, email us — or join us on Discord.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=complexvision2021@gmail.com&amp;su=Hello%20Complex%20Vision" target="_blank" rel="noopener noreferrer">
+              <span>Email us</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://discord.gg/3sRkhChd4" target="_blank" rel="noopener noreferrer">
+              <span>Join our Discord</span>
+            </a>
+          </div>
+          <p class="contact-email"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=complexvision2021@gmail.com" target="_blank" rel="noopener noreferrer">complexvision2021@gmail.com</a></p>
+          <p class="contact-fallback">Opens Gmail compose so you can review and send the message yourself. Prefer your own email app? <a href="mailto:complexvision2021@gmail.com">Use a mailto link instead</a>.</p>
+        </div>
+        <div class="contact-aside" aria-hidden="true">
+          <p class="contact-aside-label">Complex Vision</p>
+          <p class="contact-aside-word">Simplifying<br><span class="serif-italic">complexity.</span></p>
+        </div>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
-    <div class="section-wrap footer-top">
-      <a class="brand footer-brand" href="#home" aria-label="Complex Vision home">
-        <img src="assets/images/logo-light.png" alt="Complex Vision logo">
-        <span><b>COMPLEX</b><i>VISION</i></span>
-      </a>
-      <p>Build beyond the ordinary.</p>
-      <div class="footer-right">
-        <div class="social-links" aria-label="Social media">
-          <a class="social-link" href="https://www.tiktok.com/@complex_vision_co" target="_blank" rel="noopener noreferrer" aria-label="Complex Vision on TikTok" title="TikTok">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.3 0 .59.04.88.1V9.01a6.33 6.33 0 0 0-.88-.06 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z"/></svg>
-          </a>
-          <a class="social-link" href="https://www.reddit.com/user/Complex-Vision-Co" target="_blank" rel="noopener noreferrer" aria-label="Complex Vision on Reddit" title="Reddit">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.24 10.56a1.18 1.18 0 1 0 0-2.36 1.18 1.18 0 0 0 0 2.36zm-4.48 0a1.18 1.18 0 1 0 0-2.36 1.18 1.18 0 0 0 0 2.36zm2.24 4.18c1.26 0 2.35-.44 2.96-1.1a.5.5 0 0 0-.73-.68c-.36.39-1.17.78-2.23.78s-1.87-.39-2.23-.78a.5.5 0 0 0-.73.68c.61.66 1.7 1.1 2.96 1.1zM22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10zm-3.18-.27c0-.8-.65-1.45-1.45-1.45-.39 0-.74.15-1 .4-1-.72-2.37-1.18-3.89-1.24l.66-3.12 2.16.46a1.04 1.04 0 1 0 .1-.98l-2.58-.55a.5.5 0 0 0-.59.38l-.78 3.7c-1.56.04-2.97.5-3.99 1.23-.26-.24-.61-.39-.99-.39-.8 0-1.45.65-1.45 1.45 0 .59.35 1.09.85 1.32-.02.17-.03.34-.03.52 0 2.64 3.07 4.78 6.86 4.78s6.86-2.14 6.86-4.78c0-.17-.01-.34-.03-.5.5-.24.85-.74.85-1.33z"/></svg>
-          </a>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-mark">
+          <img class="brand-mark brand-mark--dark" src="assets/images/logo-light.png" alt="Complex Vision" width="36" height="36" loading="lazy">
+          <img class="brand-mark brand-mark--light" src="assets/images/logo-dark.png" alt="" width="36" height="36" loading="lazy" aria-hidden="true">
+          <span class="footer-name">Complex Vision</span>
         </div>
-        <a href="#home" class="back-top">BACK TO TOP ↑</a>
+        <p class="footer-tagline">Simplifying complexity.</p>
       </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col">
+          <p class="footer-label">Company</p>
+          <ul class="footer-links">
+            <li><a href="#product">Product</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#updates">Updates</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Links</p>
+          <ul class="footer-links footer-external">
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=complexvision2021@gmail.com" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.25-8 5-8-5V6l8 5 8-5v2.25z"/></svg><span>Email</span></a></li>
+            <li><a href="https://assetstore.unity.com/packages/tools/utilities/2d-map-creator-and-editor-424240" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 2 2.5 7.25v9.5L12 22l9.5-5.25v-9.5L12 2zm0 2.3 6.7 3.7-6.7 3.7-6.7-3.7L12 4.3zM4.5 9.2l6.5 3.6v7.1l-6.5-3.6V9.2zm9 10.7v-7.1l6.5-3.6v7.1l-6.5 3.6z"/></svg><span>Our Asset Store</span></a></li>
+            <li><a href="https://www.youtube.com/@complexvisionCo" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.75 2.75 0 0 0-1.94-1.94C17.95 4.8 12 4.8 12 4.8s-5.95 0-7.66.46A2.75 2.75 0 0 0 2.4 7.2 28.6 28.6 0 0 0 1.94 12c0 1.62.15 3.23.46 4.8a2.75 2.75 0 0 0 1.94 1.94c1.71.46 7.66.46 7.66.46s5.95 0 7.66-.46a2.75 2.75 0 0 0 1.94-1.94c.31-1.57.46-3.18.46-4.8s-.15-3.23-.46-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg><span>YouTube</span></a></li>
+            <li><a href="https://discord.gg/3sRkhChd4" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.07.04c-.21.38-.44.87-.61 1.25a18.3 18.3 0 0 0-5.5 0 12.7 12.7 0 0 0-.62-1.25.08.08 0 0 0-.07-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.05-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .09-.01c3.93 1.8 8.18 1.8 12.07 0a.08.08 0 0 1 .09.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.14c-.6.35-1.22.65-1.88.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg><span>Discord</span></a></li>
+            <li><a href="https://x.com/ComplexvisionCo" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a></li>
+            <li><a href="https://github.com/ComplexVision1" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg><span>GitHub</span></a></li>
+            <li><a href="https://www.reddit.com/user/Complex-Vision-Co" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M14.24 10.56a1.18 1.18 0 1 0 0-2.36 1.18 1.18 0 0 0 0 2.36zm-4.48 0a1.18 1.18 0 1 0 0-2.36 1.18 1.18 0 0 0 0 2.36zm2.24 4.18c1.26 0 2.35-.44 2.96-1.1a.5.5 0 0 0-.73-.68c-.36.39-1.17.78-2.23.78s-1.87-.39-2.23-.78a.5.5 0 0 0-.73.68c.61.66 1.7 1.1 2.96 1.1zM22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10zm-3.18-.27c0-.8-.65-1.45-1.45-1.45-.39 0-.74.15-1 .4-1-.72-2.37-1.18-3.89-1.24l.66-3.12 2.16.46a1.04 1.04 0 1 0 .1-.98l-2.58-.55a.5.5 0 0 0-.59.38l-.78 3.7c-1.56.04-2.97.5-3.99 1.23-.26-.24-.61-.39-.99-.39-.8 0-1.45.65-1.45 1.45 0 .59.35 1.09.85 1.32-.02.17-.03.34-.03.52 0 2.64 3.07 4.78 6.86 4.78s6.86-2.14 6.86-4.78c0-.17-.01-.34-.03-.5.5-.24.85-.74.85-1.33z"/></svg><span>Reddit</span></a></li>
+            <li><a href="https://www.tiktok.com/@complex_vision_co" target="_blank" rel="noopener noreferrer"><svg class="footer-ext-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.3 0 .59.04.88.1V9.01a6.33 6.33 0 0 0-.88-.06 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z"/></svg><span>TikTok</span></a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <div class="section-wrap footer-bottom"><span>© <span id="year"></span> Complex Vision. All rights reserved.</span><span>Made with curiosity.</span></div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Complex Vision. All rights reserved.</p>
+      <p class="footer-note">Built with care.</p>
+    </div>
   </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel" role="document">
+      <div class="lightbox-bar">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" id="lightbox-img" src="assets/images/screenshot-1-lg.jpg" alt="" width="1440" height="804">
+      </figure>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
+
+
+
