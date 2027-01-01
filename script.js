@@ -63,6 +63,50 @@
   syncHeader();
   window.addEventListener('scroll', syncHeader, { passive: true });
 
+  /* ---------- Active nav state (scroll spy) ---------- */
+  const spyLinks = Array.from(document.querySelectorAll('#nav-links a.nav-link[href^="#"]'));
+  const spyItems = spyLinks
+    .map((link) => {
+      const id = link.getAttribute('href').slice(1);
+      const section = id ? document.getElementById(id) : null;
+      return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+  function setActiveNavLink(activeLink) {
+    spyLinks.forEach((link) => {
+      const active = link === activeLink;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function syncActiveNav() {
+    if (!spyItems.length) return;
+    const headerH = header ? header.getBoundingClientRect().height : 0;
+    const probe = window.scrollY + headerH + Math.min(160, window.innerHeight * 0.25);
+    let current = spyItems[0];
+    for (const item of spyItems) {
+      const top = item.section.getBoundingClientRect().top + window.scrollY;
+      if (top <= probe) current = item;
+    }
+    const doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 8) {
+      current = spyItems[spyItems.length - 1];
+    }
+    if (!current.link.classList.contains('is-active')) setActiveNavLink(current.link);
+  }
+
+  if (spyItems.length) {
+    syncActiveNav();
+    window.addEventListener('scroll', syncActiveNav, { passive: true });
+    window.addEventListener('resize', syncActiveNav);
+    spyLinks.forEach((link) => {
+      link.addEventListener('click', () => setActiveNavLink(link));
+    });
+  }
+
   /* ---------- Mobile nav ---------- */
   function setMenu(open) {
     if (!menuBtn || !navLinks) return;
