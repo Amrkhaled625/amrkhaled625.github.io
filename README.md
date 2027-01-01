@@ -10,9 +10,9 @@
   <a href="https://amrkhaled625.github.io/">Website</a> ·
   <a href="https://assetstore.unity.com/publishers/59612">Unity Asset Store</a> ·
   <a href="https://www.youtube.com/@complexvisionCo">YouTube</a> ·
-  <a href="https://discord.gg/3sRkhChd4">Discord</a>
-  <a href="https://www.tiktok.com/@complex_vision_co">TikTok</a>
-  <a href="https://www.reddit.com/user/Complex-Vision-Co">Reddit</a>
+  <a href="https://discord.gg/3sRkhChd4">Discord</a> ·
+  <a href="https://www.tiktok.com/@complex_vision_co">TikTok</a> ·
+  <a href="https://www.reddit.com/user/Complex-Vision-Co">Reddit</a> ·
   <a href="https://github.com/ComplexVision1">GitHub</a>
 </p>
 
